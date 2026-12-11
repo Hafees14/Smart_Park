@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- DEBUG VARIANT ONLY: this file lives under src/debug/, so the Android
+     Gradle Plugin merges it ONLY into debug builds. Release builds use
+     android/app/src/main/res/xml/network_security_config.xml instead,
+     which has no cleartext exceptions. This is the correct way to allow
+     local HTTP development without ever shipping that hole to users. -->
+<network-security-config>
+    <base-config cleartextTrafficPermitted="false">
+        <trust-anchors>
+            <certificates src="system" />
+        </trust-anchors>
+    </base-config>
+    <domain-config cleartextTrafficPermitted="true">
+        <domain includeSubdomains="false">localhost</domain>
+        <domain includeSubdomains="false">10.0.2.2</domain>
+    </domain-config>
+</network-security-config>

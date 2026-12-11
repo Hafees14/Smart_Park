@@ -1,0 +1,14 @@
+import { Module } from '@nestjs/common';
+import { TypeOrmModule } from '@nestjs/typeorm';
+import { Payment } from './entities/payment.entity';
+import { PaymentsService } from './payments.service';
+import { PaymentsController } from './payments.controller';
+import { BookingsModule } from '../bookings/bookings.module';
+import { WalletModule } from '../wallet/wallet.module';
+
+@Module({
+  imports: [TypeOrmModule.forFeature([Payment]), BookingsModule, WalletModule],
+  controllers: [PaymentsController],
+  providers: [PaymentsService],
+})
+export class PaymentsModule {}

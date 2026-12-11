@@ -1,0 +1,34 @@
+# Secrets
+.env
+.env.*
+!.env.example
+*.jks
+*.keystore
+key.properties
+!key.properties.example
+google-services.json
+GoogleService-Info.plist
+local.properties
+
+# Flutter
+.dart_tool/
+build/
+.flutter-plugins
+.flutter-plugins-dependencies
+**/android/.gradle/
+**/android/.kotlin/
+**/ios/Pods/
+**/ios/.symlinks/
+*.iml
+
+# NestJS
+node_modules/
+dist/
+coverage/
+
+# IDE / OS
+.idea/
+.vscode/
+*.log
+Thumbs.db
+.DS_Store

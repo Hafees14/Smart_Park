@@ -1,0 +1,22 @@
+version: '3.8'
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: smartpark_postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: smartpark
+      POSTGRES_PASSWORD: smartpark_dev_password
+      POSTGRES_DB: smartpark
+    ports:
+      - "5433:5432"
+    volumes:
+      - smartpark_pg_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U smartpark"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
+volumes:
+  smartpark_pg_data:

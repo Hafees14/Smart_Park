@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<network-security-config>
+    <!-- Default policy for the whole app: HTTPS only, no exceptions. -->
+    <base-config cleartextTrafficPermitted="false">
+        <trust-anchors>
+            <certificates src="system" />
+        </trust-anchors>
+    </base-config>
+
+    <!-- Production API domain. Replace api.smartpark.example.com with
+         your real domain. pin-set hashes are SHA-256 of the
+         SubjectPublicKeyInfo of your leaf cert AND your backup cert
+         (e.g. the next cert your CA/load-balancer will rotate to).
+         Generate with:
+           openssl x509 -in cert.pem -pubkey -noout |
+           openssl pkey -pubin -outform der |
+           openssl dgst -sha256 -binary | openssl enc -base64
+         Leave pin-set commented out until you've generated real pins —
+         shipping a wrong pin will hard-lock all users out of the API. -->
+    <domain-config cleartextTrafficPermitted="false">
+        <domain includeSubdomains="true">api.smartpark.example.com</domain>
+        <trust-anchors>
+            <certificates src="system" />
+        </trust-anchors>
+        <!--
+        <pin-set expiration="2027-01-01">
+            <pin digest="SHA-256">REPLACE_WITH_REAL_LEAF_CERT_PIN==</pin>
+            <pin digest="SHA-256">REPLACE_WITH_REAL_BACKUP_CERT_PIN==</pin>
+        </pin-set>
+        -->
+    </domain-config>
+
+    <!-- DEBUG-ONLY override: allows plain HTTP to localhost/10.0.2.2 so
+         you can point the emulator at a local backend during
+         development. This whole block is excluded from release builds
+         automatically by placing it in debug/ instead — see the note
+         below; if you keep it here, gate it behind a build flavor. -->
+</network-security-config>

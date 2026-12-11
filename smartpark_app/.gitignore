@@ -1,0 +1,20 @@
+# Flutter
+.dart_tool/
+.flutter-plugins
+.flutter-plugins-dependencies
+.packages
+build/
+.idea/
+*.iml
+
+# Secrets — never commit these
+.env
+android/key.properties
+android/app/upload-keystore.jks
+*.jks
+*.keystore
+ios/Runner/GoogleService-Info.plist
+android/app/google-services.json
+
+# IDE
+.vscode/
